@@ -7,17 +7,23 @@
 // that file at /<route> (html_handling "auto-trailing-slash", the default),
 // so the worker's SPA fallback never runs for these routes.
 import { build } from 'vite';
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { SITE_URL, PAGE_META } from '../src/pageMeta.js';
 
-const ROUTES = [
+// Legal documents exist in English and, under /ar, in Arabic.
+const LEGAL_ROUTES = [
   '/privacy-policy',
   '/terms-of-service',
   '/return-refund-policy',
   '/delivery-policy',
   '/seller-agreement',
+];
+
+const ROUTES = [
+  ...LEGAL_ROUTES,
+  ...LEGAL_ROUTES.map((r) => `/ar${r}`),
   '/delete-account',
 ];
 
@@ -46,6 +52,22 @@ function applyMeta(html, pathname) {
   html = setAttr(html, 'meta property="og:url"', 'content', url);
   html = setAttr(html, 'meta name="twitter:title"', 'content', meta.title);
   html = setAttr(html, 'meta name="twitter:description"', 'content', meta.description);
+
+  const isArabic = pathname.startsWith('/ar/');
+  // Only the document column is right-to-left (LegalPage sets dir on it);
+  // the nav and footer stay English, so <html> gets the language only.
+  if (isArabic) html = html.replace('<html lang="en">', '<html lang="ar">');
+
+  // Point search engines at the other-language version of legal documents.
+  const englishPath = isArabic ? pathname.slice(3) : pathname;
+  if (LEGAL_ROUTES.includes(englishPath)) {
+    const alternates = [
+      `<link rel="alternate" hreflang="en" href="${SITE_URL}${englishPath}" />`,
+      `<link rel="alternate" hreflang="ar" href="${SITE_URL}/ar${englishPath}" />`,
+      `<link rel="alternate" hreflang="x-default" href="${SITE_URL}${englishPath}" />`,
+    ].join('\n    ');
+    html = html.replace('</head>', `  ${alternates}\n  </head>`);
+  }
   return html;
 }
 
@@ -64,7 +86,9 @@ try {
     const body = render(route);
     if (body.length < 500) throw new Error(`prerender: ${route} rendered almost nothing`);
     const html = applyMeta(template, route).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
-    await writeFile(path.join(dist, `${route.slice(1)}.html`), html);
+    const outFile = path.join(dist, `${route.slice(1)}.html`);
+    await mkdir(path.dirname(outFile), { recursive: true });
+    await writeFile(outFile, html);
     console.log(`prerendered ${route} (${Math.round(html.length / 1024)} KB)`);
   }
 } finally {

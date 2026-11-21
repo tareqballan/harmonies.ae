@@ -35,6 +35,27 @@ export const PAGE_META = {
     title: 'Seller Agreement | Harmonies',
     description: 'The terms governing the relationship between Harmonies and sellers using the platform.',
   },
+  // Arabic legal documents (titles match LegalPage: "<title> | هارمونيز")
+  '/ar/privacy-policy': {
+    title: 'سياسة الخصوصية | هارمونيز',
+    description: 'كيف تجمع هارمونيز معلوماتك الشخصية وتستخدمها وتخزّنها وتحميها، بما في ذلك استخدامنا لملفات تعريف الارتباط.',
+  },
+  '/ar/terms-of-service': {
+    title: 'الشروط والأحكام | هارمونيز',
+    description: 'الشروط التي تحكم دخولك إلى منصة هارمونيز واستخدامها.',
+  },
+  '/ar/return-refund-policy': {
+    title: 'سياسة الإرجاع واسترداد المبالغ | هارمونيز',
+    description: 'متى يمكن للعملاء طلب الإرجاع، ومن يتحمّل تكاليف التوصيل، وكيف تتم معالجة المبالغ المستردة على هارمونيز.',
+  },
+  '/ar/delivery-policy': {
+    title: 'سياسة التوصيل | هارمونيز',
+    description: 'كيف يتم شحن الطلبات على هارمونيز، ورسوم التوصيل، ومدد التوصيل المتوقعة.',
+  },
+  '/ar/seller-agreement': {
+    title: 'اتفاقية البائع | هارمونيز',
+    description: 'الشروط التي تحكم العلاقة بين هارمونيز والبائعين الذين يستخدمون المنصة.',
+  },
   '/why-harmonies': {
     title: 'Why Harmonies? | Turn Your Passion Into a Growing Business',
     description: 'See how Harmonies helps local businesses sell more, build their brand, and manage growth — all from one platform.',

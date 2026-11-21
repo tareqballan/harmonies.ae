@@ -83,7 +83,7 @@
 
 .ul {
   margin: 0 0 18px;
-  padding-left: 22px;
+  padding-inline-start: 22px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -106,3 +106,38 @@
     padding: 0 24px 100px;
   }
 }
+
+/* Badge + language switch row at the top of each document */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.topRow .badge { margin-bottom: 0; }
+.langSwitch {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5B596B;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #e7e3dc;
+  background: #fff;
+}
+.langSwitch:hover { color: #0b1036; border-color: #c9c4bb; }
+.langSwitch[lang="ar"] { font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif; }
+
+/* Arabic documents: Arabic typeface throughout, no Latin letter-spacing */
+.rtl,
+.rtl .title,
+.rtl .h2,
+.rtl .h3,
+.rtl .badge {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0;
+}
+.rtl .langSwitch { font-family: 'Plus Jakarta Sans', sans-serif; }
+.rtl .p,
+.rtl .li { line-height: 1.9; }

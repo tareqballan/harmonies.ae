@@ -7,6 +7,11 @@ import TermsOfService from './components/TermsOfService/TermsOfService';
 import ReturnRefundPolicy from './components/ReturnRefundPolicy/ReturnRefundPolicy';
 import DeliveryPolicy from './components/DeliveryPolicy/DeliveryPolicy';
 import SellerAgreement from './components/SellerAgreement/SellerAgreement';
+import TermsAr from './components/LegalAr/TermsAr';
+import PrivacyPolicyAr from './components/LegalAr/PrivacyPolicyAr';
+import ReturnRefundPolicyAr from './components/LegalAr/ReturnRefundPolicyAr';
+import DeliveryPolicyAr from './components/LegalAr/DeliveryPolicyAr';
+import SellerAgreementAr from './components/LegalAr/SellerAgreementAr';
 import WhyHarmonies from './components/WhyHarmonies/WhyHarmonies';
 import Pricing from './components/Pricing/Pricing';
 import Features from './components/Features/Features';
@@ -28,6 +33,12 @@ export default function AppRoutes() {
       <Route path="/return-refund-policy" element={<ReturnRefundPolicy />} />
       <Route path="/delivery-policy" element={<DeliveryPolicy />} />
       <Route path="/seller-agreement" element={<SellerAgreement />} />
+      {/* Arabic versions of the legal documents */}
+      <Route path="/ar/privacy-policy" element={<PrivacyPolicyAr />} />
+      <Route path="/ar/terms-of-service" element={<TermsAr />} />
+      <Route path="/ar/return-refund-policy" element={<ReturnRefundPolicyAr />} />
+      <Route path="/ar/delivery-policy" element={<DeliveryPolicyAr />} />
+      <Route path="/ar/seller-agreement" element={<SellerAgreementAr />} />
       {/* Retired pages. The worker 301s these (see LEGACY_REDIRECTS in
           worker.js); these routes only catch in-app navigation. */}
       <Route path="/cookies-policy" element={<Navigate to="/privacy-policy#cookies" replace />} />

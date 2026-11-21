@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Footer from '../Footer/Footer';
 import Nav from '../Nav/Nav';
 import BecomeSellerModal from '../BecomeSellerModal/BecomeSellerModal';
@@ -7,15 +8,55 @@ import styles from './LegalPage.module.css';
 
 /**
  * Date of the current revision of the legal documents. Every policy shows
- * it as "Last Updated: <date>", so bump it here when the policies change.
+ * it as "Last Updated: <date>", so bump both values here when the policies
+ * change.
  */
 export const LEGAL_LAST_UPDATED = '21 November 2026';
+export const LEGAL_LAST_UPDATED_AR = '21 نوفمبر 2026';
+
+// Every legal document exists in English at /<slug> and in Arabic at
+// /ar/<slug>, with the same section anchors in both.
+export const AR_PREFIX = '/ar';
+export const toArabicPath = (path) => `${AR_PREFIX}${path}`;
+export const toEnglishPath = (path) => path.replace(/^\/ar(?=\/)/, '');
+
+const LABELS = {
+  en: {
+    badge: 'Legal',
+    updated: 'Last Updated',
+    switchTo: 'العربية',
+    switchLang: 'ar',
+    brand: 'Harmonies',
+    prevails: 'This document is available in English and Arabic. If there is any inconsistency between the two versions, the Arabic version prevails.',
+  },
+  ar: {
+    badge: 'قانوني',
+    updated: 'آخر تحديث',
+    switchTo: 'English',
+    switchLang: 'en',
+    brand: 'هارمونيز',
+    prevails: 'تتوفر هذه الوثيقة باللغتين العربية والإنجليزية، وفي حال وجود أي تعارض بين النسختين، تسود النسخة العربية.',
+  },
+};
 
 /**
  * The identical Contact block that closes every legal document. Pass the
  * document-specific lead-in sentence as `intro`.
  */
-export function LegalContact({ intro }) {
+export function LegalContact({ intro, lang = 'en' }) {
+  if (lang === 'ar') {
+    return (
+      <>
+        <p className={styles.p}>{intro}</p>
+        <p className={styles.p}>
+          <strong>هارمونيز (Harmonies)</strong><br />
+          تُشغّلها شركة Lumiere Global Ventures LLC-FZ<br />
+          البريد الإلكتروني: <a href="mailto:info@lgv.ae" className={styles.link} dir="ltr">info@lgv.ae</a><br />
+          العنوان: الطابق السادس، المنطقة الحرة بميدان، ند الشبا، دبي، الإمارات العربية المتحدة
+        </p>
+      </>
+    );
+  }
   return (
     <>
       <p className={styles.p}>{intro}</p>
@@ -29,14 +70,50 @@ export function LegalContact({ intro }) {
   );
 }
 
+/* Small building blocks used by the Arabic documents to keep their markup
+   short. They render exactly the same elements and classes as the English
+   documents. */
+export const P = ({ children }) => <p className={styles.p}>{children}</p>;
+export const H2 = ({ id, children }) => <h2 id={id} className={styles.h2}>{children}</h2>;
+export const H3 = ({ children }) => <h3 className={styles.h3}>{children}</h3>;
+export const UL = ({ items }) => (
+  <ul className={styles.ul}>{items.map((item, i) => <li key={i} className={styles.li}>{item}</li>)}</ul>
+);
+export const OL = ({ items }) => (
+  <ol className={styles.ul}>{items.map((item, i) => <li key={i} className={styles.li}>{item}</li>)}</ol>
+);
+export const L = ({ to, children }) => {
+  if (/^(https?:|mailto:)/.test(to)) {
+    const external = to.startsWith('http') && !to.startsWith('https://harmonies.ae');
+    return (
+      <a href={to} className={styles.link} dir="ltr" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+        {children}
+      </a>
+    );
+  }
+  if (to.startsWith('#')) return <a href={to} className={styles.link}>{children}</a>;
+  return <Link to={to} className={styles.link}>{children}</Link>;
+};
+
 /**
  * Shared chrome for the legal documents (Terms and Conditions, Privacy
- * Policy, Return and Refund Policy, Delivery Policy, Seller Agreement): dark
- * nav, centered content column, and the site-wide footer. These pages share
- * one layout and differ only in their body content.
+ * Policy, Return and Refund Policy, Delivery Policy, Seller Agreement) in
+ * English and Arabic: nav, centered content column, and the site-wide
+ * footer. The nav and footer stay in English; for Arabic only the document
+ * column is right-to-left.
  */
-export default function LegalPage({ title, description, path, date = LEGAL_LAST_UPDATED, children }) {
-  usePageMeta({ title: `${title} | Harmonies`, description, path });
+export default function LegalPage({ title, description, path, lang = 'en', children }) {
+  const t = LABELS[lang];
+  const date = lang === 'ar' ? LEGAL_LAST_UPDATED_AR : LEGAL_LAST_UPDATED;
+  const altPath = lang === 'ar' ? toEnglishPath(path) : toArabicPath(path);
+  usePageMeta({ title: `${title} | ${t.brand}`, description, path });
+
+  // Tell the browser (screen readers, hyphenation, fonts) the page language.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.lang = lang;
+    return () => { html.lang = 'en'; };
+  }, [lang]);
 
   const [isSellerModalOpen, setIsSellerModalOpen] = useState(false);
   const handleJoinNow = () => setIsSellerModalOpen(true);
@@ -46,12 +123,16 @@ export default function LegalPage({ title, description, path, date = LEGAL_LAST_
     <div className={styles.page}>
       <Nav variant="light" onJoinNow={handleJoinNow} />
 
-      <div className={styles.wrap}>
-        <div className={styles.badge}>Legal</div>
+      <div className={`${styles.wrap} ${lang === 'ar' ? styles.rtl : ''}`} dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
+        <div className={styles.topRow}>
+          <div className={styles.badge}>{t.badge}</div>
+          <Link to={altPath} className={styles.langSwitch} lang={t.switchLang} hrefLang={t.switchLang}>{t.switchTo}</Link>
+        </div>
         <h1 className={styles.title}>{title}</h1>
-        <p className={`${styles.meta} ${styles.metaLast}`}>
-          <strong>Last Updated:</strong> {date}
+        <p className={styles.meta}>
+          <strong>{t.updated}:</strong> {date}
         </p>
+        <p className={`${styles.meta} ${styles.metaLast}`}>{t.prevails}</p>
         <div className={styles.divider} />
         {children}
       </div>
