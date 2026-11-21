@@ -77,7 +77,7 @@ export default function PrivacyPolicy() {
       </ul>
       <p className={styles.p}>Payments may be processed through third-party payment providers.</p>
       <p className={styles.p}>All credit/debit card details and personally identifiable information collected during checkout will not be stored, sold, shared, rented, or leased to any third party, other than to the approved payment provider strictly for the purpose of processing the transaction. Harmonies.ae will not otherwise pass any debit/credit card details to third parties.</p>
-      <p className={styles.p}>If you choose to save your card details for future payments, you will first be asked to explicitly consent to this. Only if you agree will your tokenized card details be stored, through our approved payment provider, for use in your future transactions. You may remove a saved card at any time through your account settings. If you do not opt in, your card details are not stored after your transaction is completed.</p>
+      <p className={styles.p}>Harmonies does not save or store your card details. Card details are entered and processed by our approved payment provider for each transaction, and are not kept by Harmonies after the transaction is completed.</p>
 
       <h3 className={styles.h3}>Device and Usage Information</h3>
       <p className={styles.p}>We may automatically collect:</p>

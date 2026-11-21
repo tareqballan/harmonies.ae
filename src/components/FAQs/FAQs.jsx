@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: 'How long does the approval process take?',
-    a: 'Most applications are reviewed within <strong>1–3 business days</strong> after all required documents have been submitted. If we need additional information, we’ll contact you by email.',
+    a: 'Most applications are reviewed within <strong>5–7 business days</strong> after all required documents have been submitted. If we need additional information, we’ll contact you by email.',
   },
 ];
 

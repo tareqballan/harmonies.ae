@@ -91,12 +91,11 @@ export default function SellerAgreement() {
         <li className={styles.li}>Additional information requests if needed.</li>
         <li className={styles.li}>Approval before activating selling capabilities.</li>
       </ol>
-      <p className={styles.p}>Verification timelines may vary depending on the completeness and accuracy of submitted information.</p>
+      <p className={styles.p}>Verification normally takes <strong>5 to 7 business days</strong> after Harmonies receives all required information and documents. It may take longer if information is incomplete or inaccurate, or if additional documents are requested.</p>
 
       <h3 className={styles.h3}>5.4 Ongoing Reviews</h3>
       <p className={styles.p}>Harmonies may review Seller information periodically and request additional or updated verification documents at any time. The Seller must provide requested documents within the period specified by Harmonies.</p>
       <p className={styles.p}>Failure to provide satisfactory information may result in listing removal, delayed payouts, additional reserves, restrictions, suspension, or termination. Providing false, misleading, expired, or fraudulent information may result in rejection of the Seller application, account suspension, or termination.</p>
-      <p className={styles.p}>The Seller must promptly notify Harmonies of any change to its VAT-registration status and provide accurate supporting documents.</p>
 
       <h3 className={styles.h3}>5.5 How Verification Information Is Handled</h3>
       <p className={styles.p}>Harmonies uses verification information only for legitimate business purposes, including identity verification, compliance requirements, fraud prevention, platform security, and payment processing. Verification information is handled in accordance with the <Link to="/privacy-policy" className={styles.link}>Privacy Policy</Link> and may be shared with identity verification providers for these purposes.</p>
@@ -109,10 +108,12 @@ export default function SellerAgreement() {
         <li className={styles.li}>Trade licence, legal name, or business activities.</li>
         <li className={styles.li}>Address or contact details.</li>
         <li className={styles.li}>Bank or payout information.</li>
+        <li className={styles.li}>VAT-registration status or TRN, including registration, deregistration, or a change of TRN.</li>
         <li className={styles.li}>Financial condition affecting fulfilment or refunds.</li>
         <li className={styles.li}>Product categories.</li>
         <li className={styles.li}>Regulatory investigations or legal proceedings.</li>
       </ul>
+      <p className={styles.p}>The Seller must provide accurate supporting documents for any such change when requested.</p>
 
       <h2 className={styles.h2}>7. Seller Responsibilities</h2>
       <p className={styles.p}>The Seller agrees to:</p>
@@ -160,14 +161,8 @@ export default function SellerAgreement() {
       <h2 className={styles.h2}>11. Pricing and Promotions</h2>
       <p className={styles.p}>The Seller determines its product prices.</p>
       <p className={styles.p}>All prices submitted to Harmonies must be the <strong>final consumer price</strong>, inclusive of any VAT the Seller is legally required to charge.</p>
-      <p className={styles.p}>A VAT-registered Seller must:</p>
-      <ul className={styles.ul}>
-        <li className={styles.li}>Include applicable VAT in the submitted product price.</li>
-        <li className={styles.li}>Provide Harmonies with a valid TRN.</li>
-        <li className={styles.li}>Issue tax invoices where legally required.</li>
-        <li className={styles.li}>Ensure its pricing and tax information is accurate.</li>
-      </ul>
-      <p className={styles.p}>A Seller that is not VAT-registered must not charge, collect, represent, or separately identify any amount as VAT.</p>
+      <p className={styles.p}>A VAT-registered Seller must include applicable VAT in the submitted product price. A Seller that is not VAT-registered must not charge, collect, represent, or separately identify any amount as VAT.</p>
+      <p className={styles.p}>Harmonies issues the invoice for each sale on the Seller&apos;s behalf, using the prices and VAT information the Seller provides, as set out in Section 26.</p>
       <p className={styles.p}>The Seller also agrees that:</p>
       <ul className={styles.ul}>
         <li className={styles.li}>Prices must be accurate and transparent.</li>
@@ -175,7 +170,6 @@ export default function SellerAgreement() {
         <li className={styles.li}>Prices must not be artificially increased before a discount.</li>
         <li className={styles.li}>Pricing must comply with applicable consumer-protection and tax laws.</li>
       </ul>
-      <p className={styles.p}>Harmonies may display the VAT component or other tax information where required based on information supplied by the Seller.</p>
       <p className={styles.p}>Campaign participation and financial responsibilities will be communicated before participation.</p>
 
       <h2 className={styles.h2}>12. Commissions and Fees</h2>
@@ -265,14 +259,18 @@ export default function SellerAgreement() {
         <li className={styles.li}>Is damaged because of inadequate packaging.</li>
         <li className={styles.li}>Fails to meet reasonable expectations because of inaccurate information.</li>
       </ul>
-      <p className={styles.p}>Where the Seller is responsible, the Seller bears both the original outbound delivery fee and the return-delivery fee.</p>
+      <p className={styles.p}>Where the Seller is responsible, the Seller bears both the original outbound delivery fee and the return-delivery fee, together with the related payment-processing charges described in Section 19.</p>
       <p className={styles.p}>Change-of-mind returns are available only for products the Seller has marked as "Returnable" on the Platform. For change-of-mind returns, the Buyer bears the return-delivery fee and the original outbound delivery fee is normally not refunded, as set out in the Return and Refund Policy and subject to applicable law.</p>
       <p className={styles.p}>Harmonies will work with Sellers to identify the causes of recurring returns and help reduce them, protecting both parties from unnecessary costs.</p>
       <p className={styles.p}>Applicable costs may be deducted from the Seller Balance.</p>
 
       <h2 className={styles.h2}>19. Payments and Seller Balance</h2>
       <p className={styles.p}>Harmonies may collect Buyer payments in connection with Seller transactions.</p>
-      <p className={styles.p}>Transaction proceeds will initially remain pending. Unless otherwise specified, funds remain unavailable until the applicable return period of <strong>seven calendar days after successful delivery</strong> expires.</p>
+      <p className={styles.p}>Transaction proceeds will initially remain pending. Unless otherwise specified, the pending period is counted from successful delivery and is:</p>
+      <ul className={styles.ul}>
+        <li className={styles.li}><strong>Returnable products: 14 calendar days</strong>, made up of the seven-calendar-day return period followed by the payment gateway&apos;s seven-calendar-day settlement period.</li>
+        <li className={styles.li}><strong>Products that cannot be returned: 7 calendar days</strong>, being the payment gateway&apos;s settlement period.</li>
+      </ul>
       <p className={styles.p}>Funds become available only when no return, refund, dispute, chargeback, fraud review, or other authorised hold remains pending.</p>
       <p className={styles.p}>The Available Balance is calculated after deductions including:</p>
       <ul className={styles.ul}>
@@ -285,11 +283,12 @@ export default function SellerAgreement() {
         <li className={styles.li}>Seller-specific reserves.</li>
         <li className={styles.li}>Other authorised deductions.</li>
       </ul>
-      <p className={styles.p}>Harmonies is responsible for payment-processing charges, which are not deducted from the Seller's proceeds.</p>
+      <p className={styles.p}>Harmonies bears the payment-processing charges on sales, and these are not deducted from the Seller's proceeds, including where a Buyer returns a product because they changed their mind.</p>
+      <p className={styles.p}>Where a refund results from a cause the Seller is responsible for under Section 18, such as a product that is defective, does not match its listing, or was damaged because of inadequate packaging, the Seller bears the payment-processing charges for the original transaction and the refund. These charges may be deducted from the Seller Balance.</p>
 
       <h2 className={styles.h2}>20. Seller Payouts</h2>
       <p className={styles.p}>A Seller may request a payout when its Available Balance reaches at least <strong>AED 50</strong>.</p>
-      <p className={styles.p}>Payouts are subject to Harmonies' processing procedures and communicated timelines.</p>
+      <p className={styles.p}>Harmonies will send a requested payout within <strong>1 to 2 business days</strong> of the request, subject to the conditions in this Section. The time the funds take to reach the Seller&apos;s account after they are sent depends on the Seller&apos;s bank.</p>
       <p className={styles.p}>The Seller is responsible for providing accurate bank and payout information.</p>
       <p className={styles.p}>Harmonies may delay, offset, suspend, or reject a payout where:</p>
       <ul className={styles.ul}>
@@ -394,13 +393,20 @@ export default function SellerAgreement() {
       <ul className={styles.ul}>
         <li className={styles.li}>Determining whether VAT registration is required.</li>
         <li className={styles.li}>Maintaining valid VAT registration where applicable.</li>
+        <li className={styles.li}>Providing Harmonies with its accurate and current VAT-registration status and, where registered, its TRN, and informing Harmonies of any change under Section 6.</li>
         <li className={styles.li}>Entering VAT-inclusive prices when legally required to charge VAT.</li>
-        <li className={styles.li}>Providing and maintaining an accurate TRN.</li>
-        <li className={styles.li}>Issuing legally compliant invoices and tax invoices.</li>
         <li className={styles.li}>Reporting and paying VAT and other applicable taxes.</li>
-        <li className={styles.li}>Correcting tax information and notifying Harmonies promptly of any change.</li>
       </ul>
       <p className={styles.p}>The Seller authorises Harmonies to rely on the VAT-registration information it provides. The Seller remains responsible for inaccurate tax treatment, including VAT improperly charged, omitted, reported, or paid.</p>
+
+      <h3 className={styles.h3}>Invoices Issued on the Seller&apos;s Behalf</h3>
+      <p className={styles.p}>By signing this Agreement, the Seller authorises and consents to Harmonies issuing, in the Seller&apos;s name and on its behalf, the invoice for each sale the Seller makes through the Platform, including a tax invoice where the Seller is VAT-registered. Harmonies will:</p>
+      <ul className={styles.ul}>
+        <li className={styles.li}>Issue each invoice using the Seller&apos;s legal name, address, VAT-registration status, TRN, and prices as provided by the Seller.</li>
+        <li className={styles.li}>Show the VAT component where the Seller is VAT-registered.</li>
+        <li className={styles.li}>Make a copy of each invoice available to the Seller.</li>
+      </ul>
+      <p className={styles.p}>The Seller remains the supplier of the products and is responsible for the accuracy of the information used on these invoices, and for reporting and paying any VAT shown on them. The Seller must not issue a separate invoice to the Buyer for the same sale, and must inform Harmonies promptly if an invoice issued on its behalf is incorrect.</p>
       <p className={styles.p}>Harmonies may suspend listings, delay payouts, correct displayed tax information, or request additional documentation where the Seller's VAT status or tax information appears inaccurate.</p>
       <p className={styles.p}>Any commission, subscription fee, delivery service charge, or other service supplied by Harmonies may be subject to VAT separately where Harmonies is legally required to charge it. Such VAT may be deducted from the Seller Balance or otherwise collected from the Seller.</p>
       <p className={styles.p}>Harmonies does not provide tax or legal advice.</p>
@@ -413,11 +419,13 @@ export default function SellerAgreement() {
       <p className={styles.p}>The Seller grants Harmonies a worldwide, royalty-free, non-exclusive licence to use, reproduce, adapt, display, publish, and distribute Seller-provided content for:</p>
       <ul className={styles.ul}>
         <li className={styles.li}>Operating the Platform.</li>
-        <li className={styles.li}>Promoting Sellers and products.</li>
+        <li className={styles.li}>Promoting the Seller, its store, and its products.</li>
+        <li className={styles.li}>Promoting the Harmonies marketplace.</li>
         <li className={styles.li}>Creating Harmonies collections.</li>
         <li className={styles.li}>Social-media and advertising campaigns.</li>
         <li className={styles.li}>Emails and other promotional materials.</li>
       </ul>
+      <p className={styles.p}>Harmonies will not use the Seller&apos;s content to promote another Seller&apos;s store or products.</p>
       <p className={styles.p}>The Seller confirms that it has all rights required to grant this licence.</p>
 
       <h2 className={styles.h2}>29. Product Visibility</h2>
