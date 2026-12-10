@@ -4,6 +4,7 @@ import { onRequestPost as consentHandler } from '../functions/api/consent.js';
 import { onRequestPost as bannerImpressionHandler } from '../functions/api/banner-impression.js';
 import { onRequestPost as deleteAccountHandler } from '../functions/api/delete-account.js';
 import { SITE_URL, PAGE_META } from './pageMeta.js';
+import { handlePolicyApi, servePolicyPage } from './policyService.js';
 
 class ElementSetter {
   constructor(content) {
@@ -84,6 +85,15 @@ export default {
     if (url.pathname === '/api/delete-account' && request.method === 'POST') {
       return deleteAccountHandler({ request, env, ctx });
     }
+
+    if (url.pathname.startsWith('/api/policies/') && request.method === 'GET') {
+      return handlePolicyApi(url, env, ctx);
+    }
+
+    // Legal pages: the prerendered file with the published policy text from
+    // the database (see policyService.js and run_worker_first in wrangler.toml).
+    const policyPage = await servePolicyPage(request, env, ctx);
+    if (policyPage) return policyPage;
 
     // Try to serve a static asset; fall back to index.html for SPA routes
     const assetResponse = await env.ASSETS.fetch(request).catch(() => null);

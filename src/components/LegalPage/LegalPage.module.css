@@ -141,3 +141,58 @@
 .rtl .langSwitch { font-family: 'Plus Jakarta Sans', sans-serif; }
 .rtl .p,
 .rtl .li { line-height: 1.9; }
+
+/* Document body. Policies published from the database arrive as plain HTML
+   without classes, so the same look is applied by element here. */
+.body h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -.01em;
+  color: #0b1036;
+  margin: 56px 0 18px;
+}
+.body h3,
+.body h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #0b1036;
+  margin: 28px 0 12px;
+}
+.body p {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: #403e52;
+  margin: 0 0 18px;
+}
+.body ul,
+.body ol {
+  margin: 0 0 18px;
+  padding-inline-start: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.body li {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #403e52;
+}
+.body a {
+  color: #FC635E;
+  text-decoration: none;
+  font-weight: 600;
+}
+.body a:hover { color: #c23a36; }
+.body table { border-collapse: collapse; width: 100%; margin: 0 0 18px; font-size: 15px; }
+.body th,
+.body td { border: 1px solid #e7e3dc; padding: 8px 10px; text-align: start; vertical-align: top; }
+.rtl .body h2,
+.rtl .body h3,
+.rtl .body h4 {
+  font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0;
+}
+.rtl .body p,
+.rtl .body li { line-height: 1.9; }

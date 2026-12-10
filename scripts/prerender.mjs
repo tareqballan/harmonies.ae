@@ -11,15 +11,12 @@ import { readFile, writeFile, rm, mkdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { SITE_URL, PAGE_META } from '../src/pageMeta.js';
+import { POLICY_SLUGS } from '../src/legalPolicies.js';
 
-// Legal documents exist in English and, under /ar, in Arabic.
-const LEGAL_ROUTES = [
-  '/privacy-policy',
-  '/terms-of-service',
-  '/return-refund-policy',
-  '/delivery-policy',
-  '/seller-agreement',
-];
+// Legal documents exist in English and, under /ar, in Arabic. The worker
+// swaps in the version published in the database at request time; the text
+// rendered here is the fallback.
+const LEGAL_ROUTES = POLICY_SLUGS.map((slug) => `/${slug}`);
 
 const ROUTES = [
   ...LEGAL_ROUTES,

@@ -12,10 +12,28 @@
 name = "harmonies"
 compatibility_date = "2026-07-11"
 main = "src/worker.js"
+# Keep variables set in the dashboard (FROM_EMAIL, NOTIFY_EMAIL) when
+# deploying; without this, the [vars] block below would replace them.
+keep_vars = true
 
 [assets]
 directory = "./dist"
 binding = "ASSETS"
+# Legal pages go through the worker so it can insert the policy text
+# published in the database (src/policyService.js).
+run_worker_first = [
+  "/privacy-policy",
+  "/terms-of-service",
+  "/return-refund-policy",
+  "/delivery-policy",
+  "/seller-agreement",
+  "/ar/*",
+]
+
+[vars]
+# Harmonies API that serves the policies published in the dashboard (public,
+# no key). Leave empty to show the text built into the site instead.
+POLICY_API_URL = "https://api.harmonies.ae/api/v1"
 
 [[d1_databases]]
 binding = "DB"
