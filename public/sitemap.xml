@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://harmonies.ae/</loc>
     <lastmod>2026-10-29</lastmod>
@@ -31,41 +32,71 @@
   <url>
     <loc>https://harmonies.ae/privacy-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/privacy-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/terms-of-service</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/terms-of-service" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/terms-of-service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/terms-of-service" />
   </url>
   <url>
     <loc>https://harmonies.ae/return-refund-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/return-refund-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/return-refund-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/return-refund-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/delivery-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/delivery-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/delivery-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/delivery-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/seller-agreement</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/seller-agreement" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/seller-agreement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/seller-agreement" />
   </url>
   <url>
     <loc>https://harmonies.ae/ar/privacy-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/privacy-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/ar/terms-of-service</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/terms-of-service" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/terms-of-service" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/terms-of-service" />
   </url>
   <url>
     <loc>https://harmonies.ae/ar/return-refund-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/return-refund-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/return-refund-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/return-refund-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/ar/delivery-policy</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/delivery-policy" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/delivery-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/delivery-policy" />
   </url>
   <url>
     <loc>https://harmonies.ae/ar/seller-agreement</loc>
     <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harmonies.ae/seller-agreement" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://harmonies.ae/ar/seller-agreement" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harmonies.ae/seller-agreement" />
   </url>
 </urlset>

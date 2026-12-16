@@ -1,4 +1,21 @@
+# harmonies.ae robots.txt
+# Search engines and AI assistants are welcome to read and cite this site.
+
 User-agent: *
+Allow: /
+
+# Named explicitly so the intent is clear (the rule above already allows them).
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://harmonies.ae/sitemap.xml
