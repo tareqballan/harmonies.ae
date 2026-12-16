@@ -24,7 +24,7 @@ const PAID_SERVICES = [
 export default function Pricing() {
   usePageMeta({
     title: 'Pricing | Become a Harmonies Partner Seller for Free',
-    description: "Join Harmonies at no cost — no fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
+    description: "Join Harmonies at no cost — no subscription fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
     path: '/pricing',
   });
 
@@ -61,7 +61,7 @@ export default function Pricing() {
               <div className={styles.freeCopy}>
                 <div className={styles.freeSubBadge}>Free Subscription</div>
                 <h2 className={styles.freeTitle}>Become a Harmonies Partner</h2>
-                <p className={styles.freeDesc}>Everything you need to open a storefront, reach new customers, and start selling &mdash; no fees, no contracts, no catch.</p>
+                <p className={styles.freeDesc}>Everything you need to open a storefront, reach new customers, and start selling &mdash; no subscription fees, no contracts, no catch.</p>
                 <div className={styles.freeChecklist}>
                   {FREE_PLAN_ITEMS.map((item) => (
                     <div key={item} className={styles.freeCheckRow}>
