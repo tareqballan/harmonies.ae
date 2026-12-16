@@ -62,7 +62,7 @@ export const PAGE_META = {
   },
   '/pricing': {
     title: 'Pricing | Become a Harmonies Partner Seller for Free',
-    description: "Join Harmonies at no cost — no fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
+    description: "Join Harmonies at no cost — no subscription fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
   },
   '/features': {
     title: 'Features | Everything You Need to Sell, Market & Grow',

@@ -1,12 +1,12 @@
 # Harmonies
 
-> Harmonies (harmonies.ae) is a social commerce platform for the United Arab Emirates. It helps local, social-first sellers (brands, small businesses, artisans and homegrown companies that sell through social media such as Instagram and TikTok) turn their following into a professional online business: a storefront, orders without manual messaging, delivery, marketing support and sales insights in one place.
+> Harmonies (harmonies.ae) is a social commerce platform based in Dubai, United Arab Emirates. It helps social-first sellers (brands, small businesses, artisans and homegrown companies that sell through social media) turn their following into a professional online business: a storefront, orders without manual messaging, delivery, marketing support and sales insights in one place.
 
 Key facts:
 
-- Country: United Arab Emirates (UAE). Operated by Lumiere Global Ventures LLC-FZ, Meydan Free Zone, Dubai.
-- Who can sell: any business with a valid UAE trade licence can apply. Applications are usually reviewed within 5–7 business days after all documents are submitted.
-- Cost: free to join, no monthly subscription. Optional paid services (for example marketing and design support) are available. Any commissions and other fees are set out in the Seller Agreement and the seller's pricing terms.
+- Based in: Dubai, United Arab Emirates (UAE). Operated by Lumiere Global Ventures LLC-FZ, Meydan Free Zone, Dubai.
+- Who can sell: currently, any business with a valid UAE trade licence can apply. Applications are usually reviewed within 5–7 business days after all documents are submitted.
+- Cost: free to join, no subscription fees. Optional paid services (for example marketing and design support) are available. Per-order commissions and other fees are set out in the Seller Agreement and the seller's pricing terms.
 - Seller app: "Harmonies Seller" on the App Store and Google Play.
 - Contact: info@lgv.ae
 
