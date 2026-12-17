@@ -17,6 +17,9 @@ import Pricing from './components/Pricing/Pricing';
 import Features from './components/Features/Features';
 import FAQs from './components/FAQs/FAQs';
 import AboutHarmonies from './components/AboutHarmonies/AboutHarmonies';
+import BlogIndex from './components/Blog/BlogIndex';
+import LicenceToSellEn from './components/Blog/posts/LicenceToSellEn';
+import LicenceToSellAr from './components/Blog/posts/LicenceToSellAr';
 
 /**
  * The site's routes. Shared by the browser entry (main.jsx) and the
@@ -48,6 +51,11 @@ export default function AppRoutes() {
       <Route path="/features" element={<Features />} />
       <Route path="/faqs" element={<FAQs />} />
       <Route path="/about-harmonies" element={<AboutHarmonies />} />
+      {/* Blog (English and Arabic); articles are listed in src/blog/posts.js */}
+      <Route path="/blog" element={<BlogIndex lang="en" />} />
+      <Route path="/ar/blog" element={<BlogIndex lang="ar" />} />
+      <Route path="/blog/licence-to-sell-on-instagram-uae" element={<LicenceToSellEn />} />
+      <Route path="/ar/blog/licence-to-sell-on-instagram-uae" element={<LicenceToSellAr />} />
     </Routes>
   );
 }

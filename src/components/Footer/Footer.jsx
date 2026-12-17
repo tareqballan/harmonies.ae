@@ -12,6 +12,7 @@ const COLUMNS = [
     title: 'For Sellers',
     links: [
       { text: 'FAQs', to: '/faqs' },
+      { text: 'Blog', to: '/blog' },
       { text: 'Contact Us', to: '/contact' },
       { text: 'Request Seller Account Deletion', to: '/delete-account' },
     ],
