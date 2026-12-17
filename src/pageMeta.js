@@ -1,4 +1,14 @@
+import { BLOG_POSTS, blogPath } from './blog/posts.js';
+
 export const SITE_URL = 'https://harmonies.ae';
+
+// Blog articles take their title/description from src/blog/posts.js.
+const BLOG_META = Object.fromEntries(
+  BLOG_POSTS.flatMap((post) => ['en', 'ar'].map((lang) => [
+    blogPath(post.slug, lang),
+    { title: post[lang].seoTitle, description: post[lang].description },
+  ])),
+);
 
 // Mirrors the per-route title/description passed to usePageMeta() in each
 // page component. Keep in sync with those when adding/editing routes.
@@ -76,4 +86,13 @@ export const PAGE_META = {
     title: 'About Harmonies | Empowering Local Creators',
     description: 'Harmonies is a social commerce platform designed to help local businesses and creators sell, grow, and build meaningful connections with customers — all in one place.',
   },
+  '/blog': {
+    title: 'Blog | Guides for UAE Social Media Sellers | Harmonies',
+    description: 'Practical guides for UAE sellers on Instagram, TikTok and WhatsApp: licences, delivery, payments and growing your shop.',
+  },
+  '/ar/blog': {
+    title: 'المدونة | أدلة للبائعين عبر وسائل التواصل في الإمارات | هارمونيز',
+    description: 'أدلة عملية للبائعين في الإمارات عبر انستقرام وتيك توك وواتساب: الرخص، والتوصيل، والدفع، وتنمية متجرك.',
+  },
+  ...BLOG_META,
 };
