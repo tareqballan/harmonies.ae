@@ -340,13 +340,6 @@
 .dashActivityIcon { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
 
 /* ---- final cta ---- */
-.planned { padding: 90px 6vw; text-align: center; }
-.plannedInner { max-width: 760px; margin: 0 auto; }
-.plannedBadge { display: inline-block; padding: 6px 16px; border-radius: var(--radius-pill); background: rgba(95, 118, 206, .14); color: #4a5fb5; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
-.plannedHeading { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 3.4vw, 38px); color: #0b1036; margin: 0 0 18px; }
-.plannedCopy { font-size: 17px; line-height: 1.7; color: var(--color-body); margin: 0 0 16px; }
-.plannedNote { font-size: 14.5px; line-height: 1.6; color: var(--color-body); margin: 0; }
-
 .finalCta { padding: 110px 6vw; background: #fff; text-align: center; }
 .finalCtaInner { max-width: 700px; margin: 0 auto; }
 .finalCtaHeading { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.2vw, 46px); letter-spacing: -.01em; color: #0b1036; margin: 0 0 18px; }

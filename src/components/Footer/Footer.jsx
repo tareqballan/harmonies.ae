@@ -12,6 +12,7 @@ const COLUMNS = [
     title: 'For Sellers',
     links: [
       { text: 'FAQs', to: '/faqs' },
+      { text: 'Blog', to: '/blog' },
       { text: 'Contact Us', to: '/contact' },
       { text: 'Request Seller Account Deletion', to: '/delete-account' },
     ],
@@ -21,6 +22,8 @@ const COLUMNS = [
     links: [
       { text: 'About Harmonies', to: '/about-harmonies' },
       { text: 'About Lumiere', href: 'https://lgv.ae' },
+      // present in the DOM but hidden until the company is hiring, per handoff
+      { text: 'Careers', hidden: true },
     ],
   },
   {
@@ -45,6 +48,9 @@ function AppStoreIcon() {
 
 function FooterLink({ link }) {
   const className = styles.link;
+  if (link.hidden) {
+    return <a href="#" className={className} style={{ display: 'none' }}>{link.text}</a>;
+  }
   if (link.href) {
     return <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>{link.text}</a>;
   }

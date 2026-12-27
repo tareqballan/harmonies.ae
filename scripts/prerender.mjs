@@ -1,4 +1,4 @@
-// Runs after `vite build`. Renders the legal and account-deletion pages to
+// Runs after `vite build`. Renders the legal, account-deletion and blog pages to
 // static HTML so crawlers that don't execute JavaScript see the full text.
 // Meta's App Review, for example, rejects a privacy policy URL whose HTML is
 // an empty <div id="root">.
@@ -12,6 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { SITE_URL, PAGE_META } from '../src/pageMeta.js';
 import { POLICY_SLUGS } from '../src/legalPolicies.js';
+import { BLOG_ROUTES } from '../src/blog/posts.js';
 
 // Legal documents exist in English and, under /ar, in Arabic. The worker
 // swaps in the version published in the database at request time; the text
@@ -22,6 +23,9 @@ const ROUTES = [
   ...LEGAL_ROUTES,
   ...LEGAL_ROUTES.map((r) => `/ar${r}`),
   '/delete-account',
+  // Blog index and articles, in English and Arabic
+  ...BLOG_ROUTES,
+  ...BLOG_ROUTES.map((r) => `/ar${r}`),
 ];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,9 +59,10 @@ function applyMeta(html, pathname) {
   // the nav and footer stay English, so <html> gets the language only.
   if (isArabic) html = html.replace('<html lang="en">', '<html lang="ar">');
 
-  // Point search engines at the other-language version of legal documents.
+  // Point search engines at the other-language version of legal documents
+  // and blog pages.
   const englishPath = isArabic ? pathname.slice(3) : pathname;
-  if (LEGAL_ROUTES.includes(englishPath)) {
+  if (LEGAL_ROUTES.includes(englishPath) || BLOG_ROUTES.includes(englishPath)) {
     const alternates = [
       `<link rel="alternate" hreflang="en" href="${SITE_URL}${englishPath}" />`,
       `<link rel="alternate" hreflang="ar" href="${SITE_URL}/ar${englishPath}" />`,
