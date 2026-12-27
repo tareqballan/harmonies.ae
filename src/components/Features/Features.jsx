@@ -147,6 +147,7 @@ export default function Features() {
   const operationsRef = useReveal();
   const socialRef = useReveal();
   const analyticsRef = useReveal();
+  const plannedRef = useReveal();
   const finalCtaRef = useReveal();
 
   // Hero entrance: elements are visible by default (see .heroIn in the
@@ -627,6 +628,16 @@ export default function Features() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ============ Planned: Amazon.ae ============ */}
+      <section ref={plannedRef} data-reveal className={`${styles.washSection} ${styles.planned}`} data-screen-label="Planned: Amazon.ae">
+        <div className={styles.plannedInner}>
+          <span className={styles.plannedBadge}>Planned</span>
+          <h2 className={styles.plannedHeading}>Publish to Amazon.ae</h2>
+          <p className={styles.plannedCopy}>We are planning a way to publish your Harmonies products to your own Amazon.ae seller account. You will add a product once, choose where to sell it, and keep price and stock up to date from Harmonies. You will connect your account on Amazon&apos;s own page and can disconnect it at any time.</p>
+          <p className={styles.plannedNote}>This feature is not available yet. Harmonies is an independent platform and is not endorsed by Amazon.</p>
         </div>
       </section>
 
