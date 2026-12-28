@@ -30,8 +30,8 @@ run_worker_first = [
 ]
 
 [vars]
-# Harmonies API that serves the policies published in the dashboard (public,
-# no key). Leave empty to show the text built into the site instead.
+# Harmonies API that serves the policies and seller packages managed in the
+# dashboard (public, no key). Leave empty to show the text built into the site instead.
 POLICY_API_URL = "https://api.harmonies.ae/api/v1"
 
 [[d1_databases]]

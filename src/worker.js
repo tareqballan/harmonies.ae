@@ -5,6 +5,7 @@ import { onRequestPost as bannerImpressionHandler } from '../functions/api/banne
 import { onRequestPost as deleteAccountHandler } from '../functions/api/delete-account.js';
 import { SITE_URL, PAGE_META } from './pageMeta.js';
 import { RETIRED_POLICY_PATHS } from './legalPolicies.js';
+import { handlePlansApi } from './planService.js';
 import { handlePolicyApi, servePolicyPage } from './policyService.js';
 
 class ElementSetter {
@@ -92,6 +93,10 @@ export default {
 
     if (url.pathname.startsWith('/api/policies/') && request.method === 'GET') {
       return handlePolicyApi(url, env, ctx);
+    }
+
+    if (url.pathname === '/api/plans' && request.method === 'GET') {
+      return handlePlansApi(env, ctx);
     }
 
     // Legal pages: the prerendered file with the published policy text from

@@ -63,8 +63,8 @@ export const PAGE_META = {
     description: 'See how Harmonies helps local businesses sell more, build their brand, and manage growth — all from one platform.',
   },
   '/pricing': {
-    title: 'Pricing | Become a Harmonies Partner Seller for Free',
-    description: "Join Harmonies at no cost — no fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
+    title: 'Pricing | Harmonies Seller Packages',
+    description: "Compare the Harmonies seller packages. No setup fees: you pay a commission only when you sell. Marketing and design services are available when you're ready to grow.",
   },
   '/features': {
     title: 'Features | Everything You Need to Sell, Market & Grow',

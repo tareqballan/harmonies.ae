@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'Is it free to join?',
-    a: 'Yes. Creating a seller account is completely free. You can start selling without paying a monthly subscription. Optional premium plans are available for businesses that want additional services and growth support.',
+    a: 'Yes. Creating a seller account is completely free, with no setup fees. You pay a commission only when you sell, and it depends on the package you choose. Compare the packages on our Pricing page.',
   },
   {
     q: 'How do I create a seller account?',
