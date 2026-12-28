@@ -4,6 +4,7 @@ import { onRequestPost as consentHandler } from '../functions/api/consent.js';
 import { onRequestPost as bannerImpressionHandler } from '../functions/api/banner-impression.js';
 import { onRequestPost as deleteAccountHandler } from '../functions/api/delete-account.js';
 import { SITE_URL, PAGE_META } from './pageMeta.js';
+import { RETIRED_POLICY_PATHS } from './legalPolicies.js';
 import { handlePolicyApi, servePolicyPage } from './policyService.js';
 
 class ElementSetter {
@@ -48,10 +49,11 @@ function injectPageMeta(response, pathname) {
     .transform(response);
 }
 
-// Legal pages retired when the policies were consolidated (November 2026).
-// Their content now lives in a section of another page, so each old URL
-// permanently redirects to that section.
+// Legal pages retired when the policies were consolidated (November and
+// December 2026). Their content now lives in another page or a section of
+// one, so each old URL permanently redirects there.
 const LEGACY_REDIRECTS = {
+  ...RETIRED_POLICY_PATHS,
   '/cookies-policy': '/privacy-policy#cookies',
   '/seller-verification-kyc-policy': '/seller-agreement#verification',
 };
@@ -63,7 +65,9 @@ export default {
     const legacyPath = url.pathname.replace(/(\.html|\/)$/, '');
     const redirectTo = LEGACY_REDIRECTS[legacyPath];
     if (redirectTo) {
-      return Response.redirect(new URL(redirectTo, url).toString(), 301);
+      const target = new URL(redirectTo, url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
     }
 
     if (url.pathname === '/api/apply' && request.method === 'POST') {

@@ -27,10 +27,9 @@ const COLUMNS = [
   {
     title: 'Legal',
     links: [
-      { text: 'Terms and Conditions', to: '/terms-of-service' },
+      { text: 'Terms and Conditions', to: '/terms-and-conditions' },
       { text: 'Privacy Policy', to: '/privacy-policy' },
-      { text: 'Return and Refund Policy', to: '/return-refund-policy' },
-      { text: 'Delivery Policy', to: '/delivery-policy' },
+      { text: 'Delivery, Return and Refund Policy', to: '/delivery-return-refund-policy' },
       { text: 'Seller Agreement', to: '/seller-agreement' },
     ],
   },

@@ -6,14 +6,7 @@ import BecomeSellerModal from '../BecomeSellerModal/BecomeSellerModal';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import styles from './LegalPage.module.css';
 import { formatLegalDate } from '../../legalPolicies';
-
-/**
- * Date of the built-in revision of the legal documents, shown as "Last
- * Updated: <date>" when no version is published in the database. Bump both
- * values when the built-in text changes.
- */
-export const LEGAL_LAST_UPDATED = '21 November 2026';
-export const LEGAL_LAST_UPDATED_AR = '21 نوفمبر 2026';
+import { BUILTIN_EFFECTIVE_DATE } from '../../content/legal';
 
 // Every legal document exists in English at /<slug> and in Arabic at
 // /ar/<slug>, with the same section anchors in both.
@@ -40,40 +33,7 @@ const LABELS = {
   },
 };
 
-/**
- * The identical Contact block that closes every legal document. Pass the
- * document-specific lead-in sentence as `intro`.
- */
-export function LegalContact({ intro, lang = 'en' }) {
-  if (lang === 'ar') {
-    return (
-      <>
-        <p className={styles.p}>{intro}</p>
-        <p className={styles.p}>
-          <strong>هارمونيز (Harmonies)</strong><br />
-          تُشغّلها شركة Lumiere Global Ventures LLC-FZ<br />
-          البريد الإلكتروني: <a href="mailto:info@lgv.ae" className={styles.link} dir="ltr">info@lgv.ae</a><br />
-          العنوان: الطابق السادس، المنطقة الحرة بميدان، ند الشبا، دبي، الإمارات العربية المتحدة
-        </p>
-      </>
-    );
-  }
-  return (
-    <>
-      <p className={styles.p}>{intro}</p>
-      <p className={styles.p}>
-        <strong>Harmonies</strong><br />
-        Operated by Lumiere Global Ventures LLC-FZ<br />
-        Email: <a href="mailto:info@lgv.ae" className={styles.link}>info@lgv.ae</a><br />
-        Address: 6th Floor, Meydan Freezone, Nad Al-Sheba, Dubai, United Arab Emirates
-      </p>
-    </>
-  );
-}
-
-/* Small building blocks used by the Arabic documents to keep their markup
-   short. They render exactly the same elements and classes as the English
-   documents. */
+/* Small building blocks used by the blog articles (components/Blog/posts). */
 export const P = ({ children }) => <p className={styles.p}>{children}</p>;
 export const H2 = ({ id, children }) => <h2 id={id} className={styles.h2}>{children}</h2>;
 export const H3 = ({ children }) => <h3 className={styles.h3}>{children}</h3>;
@@ -129,23 +89,22 @@ function usePublishedPolicy(slug, lang) {
 
 /**
  * Shared chrome for the legal documents (Terms and Conditions, Privacy
- * Policy, Return and Refund Policy, Delivery Policy, Seller Agreement) in
- * English and Arabic: nav, centered content column, and the site-wide
- * footer. The nav and footer stay in English; for Arabic only the document
- * column is right-to-left.
+ * Policy, Delivery, Return and Refund Policy, Seller Agreement) in English
+ * and Arabic: nav, centered content column, and the site-wide footer. The
+ * nav and footer stay in English; for Arabic only the document column is
+ * right-to-left. `builtinHtml` is shown until (or unless) the version
+ * published in the database is available.
  */
-export default function LegalPage({ title, description, path, lang = 'en', children }) {
+export default function LegalPage({ title, description, path, lang = 'en', builtinHtml }) {
   const t = LABELS[lang];
   const altPath = lang === 'ar' ? toEnglishPath(path) : toArabicPath(path);
   const slug = toEnglishPath(path).slice(1);
   const published = usePublishedPolicy(slug, lang);
   const shownTitle = published ? published.title : title;
-  const date = published
-    ? formatLegalDate(published.effectiveDate, lang)
-    : (lang === 'ar' ? LEGAL_LAST_UPDATED_AR : LEGAL_LAST_UPDATED);
+  const date = formatLegalDate(published ? published.effectiveDate : BUILTIN_EFFECTIVE_DATE, lang);
   usePageMeta({ title: `${shownTitle} | ${t.brand}`, description, path });
 
-  // Links inside database HTML are plain <a> tags; open internal ones in-app.
+  // Links inside the document HTML are plain <a> tags; open internal ones in-app.
   const navigate = useNavigate();
   const handleBodyClick = (e) => {
     const a = e.target.closest('a[href^="/"]');
@@ -180,11 +139,12 @@ export default function LegalPage({ title, description, path, lang = 'en', child
         </p>
         <p className={`${styles.meta} ${styles.metaLast}`}>{t.prevails}</p>
         <div className={styles.divider} />
-        {published ? (
-          <div className={styles.body} data-policy-body="" onClick={handleBodyClick} dangerouslySetInnerHTML={{ __html: published.html }} />
-        ) : (
-          <div className={styles.body} data-policy-body="">{children}</div>
-        )}
+        <div
+          className={styles.body}
+          data-policy-body=""
+          onClick={handleBodyClick}
+          dangerouslySetInnerHTML={{ __html: published ? published.html : builtinHtml }}
+        />
       </div>
 
       <Footer />

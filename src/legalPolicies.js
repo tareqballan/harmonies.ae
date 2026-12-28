@@ -2,13 +2,26 @@
 
 // Every legal document exists in English at /<slug> and in Arabic at /ar/<slug>.
 export const POLICY_SLUGS = [
+  'terms-and-conditions',
   'privacy-policy',
-  'terms-of-service',
-  'return-refund-policy',
-  'delivery-policy',
+  'delivery-return-refund-policy',
   'seller-agreement',
 ];
 export const POLICY_LANGS = ['en', 'ar'];
+
+// Pages renamed or merged when the documents were restructured (December
+// 2026). Used by the worker (301) and by the in-app routes.
+const RETIRED_SLUGS = {
+  'terms-of-service': 'terms-and-conditions',
+  'return-refund-policy': 'delivery-return-refund-policy',
+  'delivery-policy': 'delivery-return-refund-policy',
+};
+export const RETIRED_POLICY_PATHS = Object.fromEntries(
+  Object.entries(RETIRED_SLUGS).flatMap(([from, to]) => [
+    [`/${from}`, `/${to}`],
+    [`/ar/${from}`, `/ar/${to}`],
+  ]),
+);
 
 /** '/ar/privacy-policy' -> { slug: 'privacy-policy', lang: 'ar' }, or null. */
 export function parsePolicyPath(pathname) {

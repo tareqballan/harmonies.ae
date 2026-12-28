@@ -29,17 +29,13 @@ export const PAGE_META = {
     title: 'Privacy Policy | Harmonies',
     description: 'How Harmonies collects, uses, stores, and protects your personal information, including our use of cookies.',
   },
-  '/terms-of-service': {
+  '/terms-and-conditions': {
     title: 'Terms and Conditions | Harmonies',
     description: 'The terms governing your access to and use of the Harmonies platform.',
   },
-  '/return-refund-policy': {
-    title: 'Return and Refund Policy | Harmonies',
-    description: 'When customers may request returns, how returns are processed, and how refunds are issued on Harmonies.',
-  },
-  '/delivery-policy': {
-    title: 'Delivery Policy | Harmonies',
-    description: 'How orders are shipped on Harmonies, delivery fees, and expected delivery timeframes.',
+  '/delivery-return-refund-policy': {
+    title: 'Delivery, Return and Refund Policy | Harmonies',
+    description: 'How orders are delivered on Harmonies, and how returns and refunds work.',
   },
   '/seller-agreement': {
     title: 'Seller Agreement | Harmonies',
@@ -50,17 +46,13 @@ export const PAGE_META = {
     title: 'سياسة الخصوصية | هارمونيز',
     description: 'كيف تجمع هارمونيز معلوماتك الشخصية وتستخدمها وتخزّنها وتحميها، بما في ذلك استخدامنا لملفات تعريف الارتباط.',
   },
-  '/ar/terms-of-service': {
+  '/ar/terms-and-conditions': {
     title: 'الشروط والأحكام | هارمونيز',
     description: 'الشروط التي تحكم دخولك إلى منصة هارمونيز واستخدامها.',
   },
-  '/ar/return-refund-policy': {
-    title: 'سياسة الإرجاع واسترداد المبالغ | هارمونيز',
-    description: 'متى يمكن للعملاء طلب الإرجاع، ومن يتحمّل تكاليف التوصيل، وكيف تتم معالجة المبالغ المستردة على هارمونيز.',
-  },
-  '/ar/delivery-policy': {
-    title: 'سياسة التوصيل | هارمونيز',
-    description: 'كيف يتم شحن الطلبات على هارمونيز، ورسوم التوصيل، ومدد التوصيل المتوقعة.',
+  '/ar/delivery-return-refund-policy': {
+    title: 'سياسة التوصيل والإرجاع والاسترداد | هارمونيز',
+    description: 'كيف يتم توصيل الطلبات على هارمونيز، وكيف يتم الإرجاع واسترداد المبالغ.',
   },
   '/ar/seller-agreement': {
     title: 'اتفاقية البائع | هارمونيز',

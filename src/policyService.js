@@ -70,12 +70,12 @@ async function sanitizeHtml(html) {
 
 // ---- Loading and caching ---------------------------------------------------
 
-// Website page -> policy type and audience in the dashboard.
+// Website page -> policy type and audience in the dashboard. All but the
+// Seller Agreement are shared by buyers and sellers.
 const API_POLICIES = {
+  'terms-and-conditions': { type: 'TERMS_AND_CONDITIONS', audience: 'SELLER' },
   'privacy-policy': { type: 'PRIVACY_POLICY', audience: 'SELLER' },
-  'terms-of-service': { type: 'TERMS_OF_SERVICE', audience: 'SELLER' },
-  'return-refund-policy': { type: 'RETURN_AND_REFUND_POLICY', audience: 'SELLER' },
-  'delivery-policy': { type: 'DELIVERY_POLICY', audience: 'SELLER' },
+  'delivery-return-refund-policy': { type: 'DELIVERY_RETURN_REFUND_POLICY', audience: 'SELLER' },
   'seller-agreement': { type: 'SELLER_AGREEMENT', audience: 'SELLER' },
 };
 

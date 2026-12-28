@@ -2,16 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import App from './App';
 import ContactUs from './components/ContactUs/ContactUs';
 import DeleteAccountRequest from './components/DeleteAccountRequest/DeleteAccountRequest';
-import PrivacyPolicy from './components/PrivacyPolicy/PrivacyPolicy';
-import TermsOfService from './components/TermsOfService/TermsOfService';
-import ReturnRefundPolicy from './components/ReturnRefundPolicy/ReturnRefundPolicy';
-import DeliveryPolicy from './components/DeliveryPolicy/DeliveryPolicy';
-import SellerAgreement from './components/SellerAgreement/SellerAgreement';
-import TermsAr from './components/LegalAr/TermsAr';
-import PrivacyPolicyAr from './components/LegalAr/PrivacyPolicyAr';
-import ReturnRefundPolicyAr from './components/LegalAr/ReturnRefundPolicyAr';
-import DeliveryPolicyAr from './components/LegalAr/DeliveryPolicyAr';
-import SellerAgreementAr from './components/LegalAr/SellerAgreementAr';
+import LegalDocument from './components/LegalPage/LegalDocument';
 import WhyHarmonies from './components/WhyHarmonies/WhyHarmonies';
 import Pricing from './components/Pricing/Pricing';
 import Features from './components/Features/Features';
@@ -20,6 +11,7 @@ import AboutHarmonies from './components/AboutHarmonies/AboutHarmonies';
 import BlogIndex from './components/Blog/BlogIndex';
 import LicenceToSellEn from './components/Blog/posts/LicenceToSellEn';
 import LicenceToSellAr from './components/Blog/posts/LicenceToSellAr';
+import { POLICY_SLUGS, RETIRED_POLICY_PATHS } from './legalPolicies';
 
 /**
  * The site's routes. Shared by the browser entry (main.jsx) and the
@@ -31,19 +23,16 @@ export default function AppRoutes() {
       <Route path="/" element={<App />} />
       <Route path="/contact" element={<ContactUs />} />
       <Route path="/delete-account" element={<DeleteAccountRequest />} />
-      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-      <Route path="/terms-of-service" element={<TermsOfService />} />
-      <Route path="/return-refund-policy" element={<ReturnRefundPolicy />} />
-      <Route path="/delivery-policy" element={<DeliveryPolicy />} />
-      <Route path="/seller-agreement" element={<SellerAgreement />} />
-      {/* Arabic versions of the legal documents */}
-      <Route path="/ar/privacy-policy" element={<PrivacyPolicyAr />} />
-      <Route path="/ar/terms-of-service" element={<TermsAr />} />
-      <Route path="/ar/return-refund-policy" element={<ReturnRefundPolicyAr />} />
-      <Route path="/ar/delivery-policy" element={<DeliveryPolicyAr />} />
-      <Route path="/ar/seller-agreement" element={<SellerAgreementAr />} />
+      {/* Legal documents, in English and under /ar in Arabic */}
+      {POLICY_SLUGS.flatMap((slug) => [
+        <Route key={slug} path={`/${slug}`} element={<LegalDocument key={slug} slug={slug} lang="en" />} />,
+        <Route key={`ar-${slug}`} path={`/ar/${slug}`} element={<LegalDocument key={`ar-${slug}`} slug={slug} lang="ar" />} />,
+      ])}
       {/* Retired pages. The worker 301s these (see LEGACY_REDIRECTS in
           worker.js); these routes only catch in-app navigation. */}
+      {Object.entries(RETIRED_POLICY_PATHS).map(([from, to]) => (
+        <Route key={from} path={from} element={<Navigate to={to} replace />} />
+      ))}
       <Route path="/cookies-policy" element={<Navigate to="/privacy-policy#cookies" replace />} />
       <Route path="/seller-verification-kyc-policy" element={<Navigate to="/seller-agreement#verification" replace />} />
       <Route path="/why-harmonies" element={<WhyHarmonies />} />
