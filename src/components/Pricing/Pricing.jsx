@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from './Pricing.module.css';
 import { useReveal } from '../../hooks/useReveal';
@@ -6,13 +6,7 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import Footer from '../Footer/Footer';
 import Nav from '../Nav/Nav';
 import BecomeSellerModal from '../BecomeSellerModal/BecomeSellerModal';
-
-const FREE_PLAN_ITEMS = [
-  'Your own branded storefront',
-  'Listed in Harmonies discovery & collections',
-  'Order, delivery & customer management tools',
-  'Access to the seller community & support',
-];
+import { BUILTIN_PLANS } from '../../data/builtinPlans';
 
 const PAID_SERVICES = [
   { accent: '#FC635E', iconBg: 'rgba(252,99,94,.1)', iconColor: '#FC635E', icon: '💼', title: 'Business Management', desc: 'Hands-on operational support to run and scale your day-to-day.' },
@@ -21,10 +15,64 @@ const PAID_SERVICES = [
   { accent: '#34C759', iconBg: 'rgba(52,199,89,.12)', iconColor: '#1f9e46', icon: '📈', title: 'Marketing Campaigns', desc: 'Planned campaigns and promotions to drive new demand.' },
 ];
 
+/** The packages managed in the dashboard; null while they load. */
+function usePlans() {
+  const [plans, setPlans] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/plans')
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .then((data) => { if (!cancelled) setPlans(Array.isArray(data) && data.length ? data : BUILTIN_PLANS); });
+    return () => { cancelled = true; };
+  }, []);
+  return plans;
+}
+
+function SubscriptionFee({ fee, discountedFee }) {
+  if (fee === 0) return 'No monthly subscription';
+  if (discountedFee === null) return `AED ${fee} a month`;
+  return <><s>AED {fee}</s> {discountedFee === 0 ? 'No monthly subscription' : `AED ${discountedFee} a month`}</>;
+}
+
+function PlanCard({ plan, onJoin }) {
+  const pill = plan.recommended ? 'Recommended' : plan.noCommitments ? 'No commitments' : null;
+  return (
+    <article className={`${styles.planCard} ${plan.recommended ? styles.planCardDark : ''}`}>
+      <div className={styles.planPillRow}>{pill && <span className={styles.planPill}>{pill}</span>}</div>
+      <h2 className={styles.planName}>{plan.name}</h2>
+      <p className={styles.planTagline}>{plan.tagline}</p>
+      <div className={styles.planPrice}>
+        <span className={styles.planPercent}>{plan.commission}%</span>
+        <span className={styles.planPriceText}>
+          commission, only when you sell<br />
+          <strong><SubscriptionFee fee={plan.fee} discountedFee={plan.discountedFee} /></strong>
+        </span>
+      </div>
+      {plan.includes && <p className={styles.planIncludes}>Everything in {plan.includes}, plus</p>}
+      <ul className={styles.planFeatures}>
+        {plan.features.map((item) => (
+          <li key={item}><span className={styles.planCheck} aria-hidden="true">&#10003;</span>{item}</li>
+        ))}
+      </ul>
+      {plan.whatWeAsk && (
+        <div className={styles.planAsk}>
+          <div className={styles.planAskTitle}>What we ask</div>
+          {plan.whatWeAsk}
+        </div>
+      )}
+      {plan.badges.length > 0 && (
+        <ul className={styles.planBadges}>{plan.badges.map((b) => <li key={b}>{b}</li>)}</ul>
+      )}
+      <button type="button" className={styles.planBtn} onClick={onJoin}>Join Free</button>
+    </article>
+  );
+}
+
 export default function Pricing() {
   usePageMeta({
-    title: 'Pricing | Become a Harmonies Partner Seller for Free',
-    description: "Join Harmonies at no cost — no fees, no contracts. Optional paid services like marketing and design support are available when you're ready to grow.",
+    title: 'Pricing | Harmonies Seller Packages',
+    description: "Compare the Harmonies seller packages. No setup fees: you pay a commission only when you sell. Marketing and design services are available when you're ready to grow.",
     path: '/pricing',
   });
 
@@ -32,7 +80,7 @@ export default function Pricing() {
   const handleJoinNow = () => setIsSellerModalOpen(true);
   const closeSellerModal = () => setIsSellerModalOpen(false);
 
-  const freeRef = useReveal();
+  const plans = usePlans();
   const paidRef = useReveal();
   const consultRef = useReveal();
 
@@ -46,50 +94,23 @@ export default function Pricing() {
         <div className={styles.heroInner}>
           <div className={styles.heroBadge}>Pricing</div>
           <h1 className={styles.heroTitle}>
-            Become a Partner Seller <span className={styles.heroTitleGradient}>for Free</span>
+            Join for Free, <span className={styles.heroTitleGradient}>Pay When You Sell</span>
           </h1>
-          <p className={styles.heroCopy}>Become a Harmonies Partner at no cost. When you&apos;re ready for more support, we build a growth plan around your business.</p>
+          <p className={styles.heroCopy}>Choose the package that fits your business. Opening your store costs nothing; you pay a commission only when you sell.</p>
         </div>
       </section>
 
-      <section ref={freeRef} data-reveal className={styles.freeSection} data-screen-label="Free Partner Plan">
-        <div className={styles.freeInner}>
-          <div className={styles.freeCard}>
-            <span className={styles.freeGlowA} />
-            <span className={styles.freeGlowB} />
-            <div className={styles.freeRow}>
-              <div className={styles.freeCopy}>
-                <div className={styles.freeSubBadge}>Free Subscription</div>
-                <h2 className={styles.freeTitle}>Become a Harmonies Partner</h2>
-                <p className={styles.freeDesc}>Everything you need to open a storefront, reach new customers, and start selling &mdash; no fees, no contracts, no catch.</p>
-                <div className={styles.freeChecklist}>
-                  {FREE_PLAN_ITEMS.map((item) => (
-                    <div key={item} className={styles.freeCheckRow}>
-                      <span className={styles.freeCheckIcon}>&#10003;</span>
-                      <span className={styles.freeCheckText}>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.pricePanel}>
-                <div className={styles.priceRow}>
-                  <span className={styles.priceSign}>$</span>
-                  <span className={styles.priceNum}>0</span>
-                </div>
-                <div className={styles.priceCaption}>forever, per store</div>
-                <button type="button" className={styles.priceBtn} onClick={handleJoinNow}>Join Free</button>
-              </div>
-            </div>
-          </div>
+      <section className={styles.planSection} data-screen-label="Packages" aria-busy={!plans}>
+        <div className={styles.planGrid}>
+          {plans?.map((plan) => <PlanCard key={plan.id} plan={plan} onJoin={handleJoinNow} />)}
         </div>
       </section>
 
       <section ref={paidRef} data-reveal className={styles.paidSection} data-screen-label="Paid Services">
         <div className={styles.paidHead}>
-          <div className={styles.eyebrow}>Beyond the Free Plan</div>
+          <div className={styles.eyebrow}>Beyond the Packages</div>
           <h2 className={styles.paidHeading}>Need More Hands-On Support?</h2>
-          <p className={styles.paidCopy}>Beyond your free storefront, our team offers hands-on services for sellers who want extra support growing their brand.</p>
+          <p className={styles.paidCopy}>Beyond your package, our team offers hands-on services for sellers who want extra support growing their brand.</p>
         </div>
         <div className={styles.paidGridWrap}>
           <div className={styles.paidGrid}>

@@ -20,7 +20,7 @@ export default function TurnSocialIntoBusiness() {
       </div>
 
       <h2 className={styles.h2}>
-        We have helped <span className={styles.gradientWord}>+1,000 sellers</span> turn their social media pages into real businesses.
+        Harmonies helps <span className={styles.gradientWord}>sellers</span> turn their social media pages into real businesses.
       </h2>
 
       <div className={styles.chainRow}>
